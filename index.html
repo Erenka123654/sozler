@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canım Sevgilim 💖</title>
+<style>
+  /* ====== KENDİNE GÖRE DÜZENLE: aşağıdaki JS içindeki CONFIG bölümüne bak ====== */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+    background:linear-gradient(135deg,#ff9a9e 0%,#fad0c4 100%);
+    color:#fff;overflow:hidden;
+  }
+  #hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .heart{position:absolute;bottom:-40px;font-size:24px;opacity:.7;animation:floatUp linear forwards}
+  @keyframes floatUp{
+    0%{transform:translateY(0) translateX(0) rotate(0);opacity:0}
+    10%{opacity:.8}
+    100%{transform:translateY(-110vh) translateX(var(--dx)) rotate(var(--rot));opacity:0}
+  }
+  .screen{
+    position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:28px;
+    opacity:0;visibility:hidden;transform:translateY(20px);
+    transition:opacity .7s ease,transform .7s ease,visibility .7s;
+  }
+  .screen.active{opacity:1;visibility:visible;transform:none}
+  h1{font-size:clamp(2rem,7vw,3rem);text-shadow:0 2px 10px rgba(0,0,0,.15);margin-bottom:14px}
+  p.sub{font-size:clamp(1rem,3.6vw,1.2rem);max-width:520px;line-height:1.6;opacity:.95}
+  .btn{
+    margin-top:28px;border:none;cursor:pointer;background:#fff;color:#ff5c8a;
+    font-size:1.1rem;padding:14px 34px;border-radius:999px;font-weight:600;
+    box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s;
+  }
+  .btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+  .btn.alt{background:rgba(255,255,255,.25);color:#fff;box-shadow:none;border:2px solid #fff}
+  .card{
+    background:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.5);border-radius:24px;padding:28px 26px;
+    max-width:560px;width:100%;max-height:72vh;overflow:auto;text-align:left;
+    box-shadow:0 10px 40px rgba(0,0,0,.12);
+  }
+  .card h2{text-align:center;margin-bottom:14px;font-size:1.5rem}
+  #letter{white-space:pre-wrap;line-height:1.8;font-size:1.05rem;min-height:140px}
+  .cursor{display:inline-block;width:2px;height:1.1em;background:#fff;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  ul.reasons{list-style:none;display:grid;gap:12px}
+  ul.reasons li{
+    background:rgba(255,255,255,.28);border-radius:16px;padding:12px 16px;font-size:1.02rem;
+    opacity:0;transform:translateX(-14px);animation:slideIn .6s forwards;
+  }
+  @keyframes slideIn{to{opacity:1;transform:none}}
+  .row{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px;min-height:80px}
+  #noBtn{position:relative}
+  .big{font-size:clamp(2.2rem,8vw,3.4rem);margin-bottom:8px}
+  .photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #fff;
+    box-shadow:0 8px 24px rgba(0,0,0,.2);margin-bottom:18px;display:none}
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+  .pulse{animation:pulse 1.4s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+  .music{position:fixed;top:14px;right:14px;z-index:9;background:rgba(255,255,255,.35);border:none;color:#fff;
+    width:42px;height:42px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:none}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<canvas id="confetti"></canvas>
+<button class="music" id="musicBtn" title="Müzik">🎵</button>
+<audio id="bgm" loop></audio>
+
+<!-- 1. Açılış -->
+<section class="screen active" id="s1">
+  <img class="photo" id="photo" alt="">
+  <h1 id="title">Canım Sevgilim 💗</h1>
+  <p class="sub" id="subtitle"></p>
+  <button class="btn" id="startBtn">Sürprizi Gör 💖</button>
+</section>
+
+<!-- 2. Mektup -->
+<section class="screen" id="s2">
+  <div class="card">
+    <h2>Sana bir şey söylemem lazım 💌</h2>
+    <div id="letter"></div>
+  </div>
+  <button class="btn" id="toReasons" style="display:none">Devam 💞</button>
+</section>
+
+<!-- 3. Sebepler -->
+<section class="screen" id="s3">
+  <div class="card">
+    <h2>Seni neden bu kadar çok seviyorum? 🥰</h2>
+    <ul class="reasons" id="reasonList"></ul>
+  </div>
+  <button class="btn" id="toAsk" style="display:none">Son bir şey… 🥺</button>
+</section>
+
+<!-- 4. Soru -->
+<section class="screen" id="s4">
+  <div class="big pulse">🥺</div>
+  <h1 id="askTitle">Beni affeder misin?</h1>
+  <p class="sub" id="askSub"></p>
+  <div class="row" id="btnRow">
+    <button class="btn" id="yesBtn">Evet, affettim 💖</button>
+    <button class="btn alt" id="noBtn">Hayır 😤</button>
+  </div>
+</section>
+
+<!-- 5. Final -->
+<section class="screen" id="s5">
+  <div class="big">💞</div>
+  <h1>Teşekkür ederim aşkım!</h1>
+  <p class="sub" id="finalText"></p>
+  <button class="btn" id="againBtn">Başa dön 🔁</button>
+</section>
+
+<script>
+/* =====================================================
+   ✏️ BURAYI KENDİNE GÖRE DEĞİŞTİR
+   ===================================================== */
+const CONFIG = {
+  herName: "Sevgilim",              // Ona hitap şeklin: "Aşkım", "Canım", adı...
+  yourName: "Eren",                  // Senin adın
+  subtitle: "Bu küçük site, sana olan sevgimin minicik bir yansıması…",
+  photoUrl: "",                      // İstersen ortak fotoğraf linki (boş bırakırsan görünmez)
+  musicUrl: "",                      // İstersen .mp3 linki (boş bırakırsan müzik butonu görünmez)
+  letter:
+`Önce şunu söylemek istiyorum: dün gece uyumadan önce sana haber vermeyi unuttum ve bunun için çok özür dilerim.
+
+Bilerek yapmadım, uyuya kalmışım. Ama sen beklerken ya da merak ederken kendini kötü hissetmiş olabileceğini düşünmek beni çok üzüyor. Senin için önemli olan küçük şeylerin bende de önemli olması gerekirdi.
+
+Bundan sonra uyumadan önce mutlaka bir mesaj atacağım. Çok yorgun olsam bile en azından "iyi geceler" diyeceğim, söz.
+
+Beni anlayışla dinlediğin için teşekkür ederim.
+
+Seni çok seviyorum. 💗`,
+  reasons: [
+    "Gülüşün, en kötü günümü bile aydınlatıyor ☀️",
+    "Bana kendimi özel hissettirmen 💫",
+    "Yanındayken zamanın nasıl geçtiğini anlamıyorum ⏳",
+    "Hatalarıma rağmen beni anlamaya çalışman 🤍",
+    "Sen benim en güzel alışkanlığımsın 💖"
+  ],
+  askSub: "Bir daha seni asla bu kadar üzmeyeceğim, söz veriyorum.",
+  finalText: "Seninle her şey daha güzel. Bir daha asla bu kadar uzak kalmayalım. Seni çok seviyorum! 💘"
+};
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+const screens = ["s1","s2","s3","s4","s5"];
+function show(id){
+  screens.forEach(s => $(s).classList.toggle("active", s===id));
+}
+
+/* Başlangıç içerikleri */
+$("title").textContent = `Canım ${CONFIG.herName} 💗`;
+$("subtitle").textContent = CONFIG.subtitle;
+$("askSub").textContent = CONFIG.askSub;
+$("finalText").textContent = CONFIG.finalText;
+if(CONFIG.photoUrl){ $("photo").src = CONFIG.photoUrl; $("photo").style.display="block"; }
+if(CONFIG.musicUrl){
+  $("bgm").src = CONFIG.musicUrl;
+  $("musicBtn").style.display="block";
+  $("musicBtn").onclick = () => { const a=$("bgm"); a.paused ? a.play() : a.pause(); };
+}
+
+/* Süzülen kalpler */
+const HEARTS = ["💗","💖","💕","❤️","💘","🩷"];
+function spawnHeart(){
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = HEARTS[Math.floor(Math.random()*HEARTS.length)];
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (16 + Math.random()*30) + "px";
+  h.style.setProperty("--dx", (Math.random()*160-80) + "px");
+  h.style.setProperty("--rot", (Math.random()*80-40) + "deg");
+  const d = 6 + Math.random()*6;
+  h.style.animationDuration = d + "s";
+  $("hearts").appendChild(h);
+  setTimeout(()=>h.remove(), d*1000);
+}
+setInterval(spawnHeart, 450);
+for(let i=0;i<8;i++) setTimeout(spawnHeart, i*150);
+
+/* Akış */
+$("startBtn").onclick = () => {
+  if(CONFIG.musicUrl) $("bgm").play().catch(()=>{});
+  show("s2");
+  typeLetter();
+};
+
+function typeLetter(){
+  const el = $("letter");
+  const text = CONFIG.letter;
+  el.innerHTML = "";
+  let i = 0;
+  const cur = document.createElement("span"); cur.className="cursor";
+  const node = document.createTextNode("");
+  el.append(node, cur);
+  $("toReasons").style.display="none";
+  const t = setInterval(()=>{
+    node.nodeValue = text.slice(0, ++i);
+    el.parentElement.scrollTop = el.parentElement.scrollHeight;
+    if(i >= text.length){
+      clearInterval(t); cur.remove();
+      $("toReasons").style.display="inline-block";
+    }
+  }, 38);
+}
+
+$("toReasons").onclick = () => {
+  show("s3");
+  const ul = $("reasonList"); ul.innerHTML = "";
+  CONFIG.reasons.forEach((r,i)=>{
+    const li = document.createElement("li");
+    li.textContent = r;
+    li.style.animationDelay = (i*0.7) + "s";
+    ul.appendChild(li);
+  });
+  $("toAsk").style.display="none";
+  setTimeout(()=> $("toAsk").style.display="inline-block", CONFIG.reasons.length*700 + 600);
+};
+
+$("toAsk").onclick = () => show("s4");
+
+/* Kaçan "Hayır" butonu */
+const noTexts = ["Hayır 😤","Emin misin? 🥺","Bir daha düşün 💔","Lütfen… 🥹","Kalbim kırılıyor 😭","Yapma ama 💗"];
+let noCount = 0;
+function dodge(){
+  const b = $("noBtn");
+  noCount++;
+  b.textContent = noTexts[Math.min(noCount, noTexts.length-1)];
+  b.style.position = "fixed";
+  const w = window.innerWidth - 160, h = window.innerHeight - 70;
+  b.style.left = Math.max(10, Math.random()*w) + "px";
+  b.style.top = Math.max(10, Math.random()*h) + "px";
+  b.style.zIndex = 20;
+  const y = $("yesBtn");
+  y.style.transform = `scale(${Math.min(1 + noCount*0.12, 1.8)})`;
+}
+$("noBtn").addEventListener("mouseenter", dodge);
+$("noBtn").addEventListener("touchstart", e=>{e.preventDefault(); dodge();}, {passive:false});
+$("noBtn").addEventListener("click", dodge);
+
+$("yesBtn").onclick = () => {
+  show("s5");
+  burst();
+};
+
+$("againBtn").onclick = () => {
+  noCount = 0;
+  const b = $("noBtn"); b.style.cssText=""; b.textContent = noTexts[0];
+  $("yesBtn").style.transform="";
+  show("s1");
+};
+
+/* Konfeti */
+const cv = $("confetti"), ctx = cv.getContext("2d");
+function resize(){ cv.width = innerWidth; cv.height = innerHeight; }
+resize(); addEventListener("resize", resize);
+let parts = [], raf;
+function burst(){
+  const colors = ["#ff5c8a","#ffd1dc","#ffffff","#ff9ab5","#ffb3c6","#ff3366"];
+  for(let i=0;i<220;i++){
+    parts.push({
+      x: innerWidth/2, y: innerHeight/2,
+      vx: (Math.random()-0.5)*16, vy: (Math.random()-0.9)*16,
+      s: 5+Math.random()*7, c: colors[i%colors.length],
+      r: Math.random()*6, vr:(Math.random()-0.5)*0.4, life: 160+Math.random()*80,
+      heart: Math.random()<0.3
+    });
+  }
+  cancelAnimationFrame(raf); loop();
+}
+function loop(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.22; p.r+=p.vr; p.life--;
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=p.c;
+    if(p.heart){ ctx.font=p.s*2.2+"px serif"; ctx.fillText("❤",-p.s,p.s); }
+    else ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6);
+    ctx.restore();
+  });
+  parts = parts.filter(p=>p.life>0 && p.y<cv.height+40);
+  if(parts.length) raf = requestAnimationFrame(loop);
+  else ctx.clearRect(0,0,cv.width,cv.height);
+}
+</script>
+</body>
+</html>
