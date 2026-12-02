@@ -3,167 +3,238 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Canım Sevgilim 💖</title>
+<title>Her Gün Sana 💌</title>
 <style>
-  /* ====== KENDİNE GÖRE DÜZENLE: aşağıdaki JS içindeki CONFIG bölümüne bak ====== */
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
   body{
-    font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
-    background:linear-gradient(135deg,#ff9a9e 0%,#fad0c4 100%);
-    color:#fff;overflow:hidden;
+    min-height:100vh;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:#fff;
+    background:linear-gradient(135deg,#ff9a9e 0%,#fad0c4 50%,#fbc2eb 100%);
+    background-size:200% 200%;animation:bg 14s ease infinite;overflow-x:hidden;
   }
+  @keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
   #hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-  .heart{position:absolute;bottom:-40px;font-size:24px;opacity:.7;animation:floatUp linear forwards}
+  .heart{position:absolute;bottom:-40px;opacity:.7;animation:floatUp linear forwards}
   @keyframes floatUp{
     0%{transform:translateY(0) translateX(0) rotate(0);opacity:0}
     10%{opacity:.8}
     100%{transform:translateY(-110vh) translateX(var(--dx)) rotate(var(--rot));opacity:0}
   }
-  .screen{
-    position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;text-align:center;padding:28px;
-    opacity:0;visibility:hidden;transform:translateY(20px);
-    transition:opacity .7s ease,transform .7s ease,visibility .7s;
+  main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:36px 20px 60px;text-align:center}
+  h1{font-size:clamp(1.8rem,6vw,2.6rem);text-shadow:0 2px 10px rgba(0,0,0,.15)}
+  .hello{margin-top:6px;opacity:.95;font-size:1.05rem}
+  .counter{
+    display:inline-block;margin-top:16px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.5);
+    border-radius:999px;padding:8px 20px;font-size:.95rem;
   }
-  .screen.active{opacity:1;visibility:visible;transform:none}
-  h1{font-size:clamp(2rem,7vw,3rem);text-shadow:0 2px 10px rgba(0,0,0,.15);margin-bottom:14px}
-  p.sub{font-size:clamp(1rem,3.6vw,1.2rem);max-width:520px;line-height:1.6;opacity:.95}
-  .btn{
-    margin-top:28px;border:none;cursor:pointer;background:#fff;color:#ff5c8a;
-    font-size:1.1rem;padding:14px 34px;border-radius:999px;font-weight:600;
-    box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s;
-  }
-  .btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 28px rgba(0,0,0,.25)}
-  .btn.alt{background:rgba(255,255,255,.25);color:#fff;box-shadow:none;border:2px solid #fff}
   .card{
-    background:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    border:1px solid rgba(255,255,255,.5);border-radius:24px;padding:28px 26px;
-    max-width:560px;width:100%;max-height:72vh;overflow:auto;text-align:left;
-    box-shadow:0 10px 40px rgba(0,0,0,.12);
+    margin-top:26px;padding:34px 26px;border-radius:28px;
+    background:rgba(255,255,255,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.55);box-shadow:0 12px 40px rgba(0,0,0,.12);
+    animation:pop .8s ease both;
   }
-  .card h2{text-align:center;margin-bottom:14px;font-size:1.5rem}
-  #letter{white-space:pre-wrap;line-height:1.8;font-size:1.05rem;min-height:140px}
-  .cursor{display:inline-block;width:2px;height:1.1em;background:#fff;vertical-align:-3px;animation:blink 1s steps(2) infinite}
-  @keyframes blink{50%{opacity:0}}
-  ul.reasons{list-style:none;display:grid;gap:12px}
-  ul.reasons li{
-    background:rgba(255,255,255,.28);border-radius:16px;padding:12px 16px;font-size:1.02rem;
-    opacity:0;transform:translateX(-14px);animation:slideIn .6s forwards;
+  @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+  .date{font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+  .emoji{font-size:2.6rem;margin:10px 0 6px}
+  .quote{font-size:clamp(1.2rem,4.4vw,1.55rem);line-height:1.6;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.1)}
+  .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  button{
+    border:none;cursor:pointer;font-size:.98rem;padding:11px 22px;border-radius:999px;font-weight:600;
+    background:#fff;color:#ff5c8a;box-shadow:0 6px 18px rgba(0,0,0,.15);transition:transform .2s;
   }
-  @keyframes slideIn{to{opacity:1;transform:none}}
-  .row{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px;min-height:80px}
-  #noBtn{position:relative}
-  .big{font-size:clamp(2.2rem,8vw,3.4rem);margin-bottom:8px}
-  .photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #fff;
-    box-shadow:0 8px 24px rgba(0,0,0,.2);margin-bottom:18px;display:none}
-  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
-  .pulse{animation:pulse 1.4s infinite}
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-  .music{position:fixed;top:14px;right:14px;z-index:9;background:rgba(255,255,255,.35);border:none;color:#fff;
-    width:42px;height:42px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:none}
+  button:hover{transform:translateY(-2px) scale(1.04)}
+  button.alt{background:rgba(255,255,255,.28);color:#fff;border:2px solid #fff;box-shadow:none}
+  h2{margin:34px 0 12px;font-size:1.2rem}
+  .past{display:grid;gap:10px;text-align:left}
+  .past div{background:rgba(255,255,255,.22);border-radius:16px;padding:12px 16px;font-size:.98rem;line-height:1.5}
+  .past small{display:block;opacity:.8;margin-bottom:3px;font-size:.78rem}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(30px);background:#fff;color:#ff5c8a;
+    padding:10px 20px;border-radius:999px;font-weight:600;opacity:0;transition:.4s;z-index:9}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+  footer{margin-top:36px;opacity:.9;font-size:.95rem}
 </style>
 </head>
 <body>
 <div id="hearts"></div>
-<canvas id="confetti"></canvas>
-<button class="music" id="musicBtn" title="Müzik">🎵</button>
-<audio id="bgm" loop></audio>
+<main>
+  <h1 id="title">Her Gün Sana 💌</h1>
+  <p class="hello" id="hello"></p>
+  <div class="counter" id="counter"></div>
 
-<!-- 1. Açılış -->
-<section class="screen active" id="s1">
-  <img class="photo" id="photo" alt="">
-  <h1 id="title">Canım Sevgilim 💗</h1>
-  <p class="sub" id="subtitle"></p>
-  <button class="btn" id="startBtn">Sürprizi Gör 💖</button>
-</section>
+  <section class="card" id="card">
+    <div class="date" id="dateText"></div>
+    <div class="emoji" id="emoji">💖</div>
+    <p class="quote" id="quote"></p>
+    <div class="actions">
+      <button id="copyBtn">Kopyala 📋</button>
+      <button class="alt" id="randomBtn">Bir tane daha 🎲</button>
+    </div>
+  </section>
 
-<!-- 2. Mektup -->
-<section class="screen" id="s2">
-  <div class="card">
-    <h2>Sana bir şey söylemem lazım 💌</h2>
-    <div id="letter"></div>
-  </div>
-  <button class="btn" id="toReasons" style="display:none">Devam 💞</button>
-</section>
+  <h2>Geçmiş günlerin sözleri 💕</h2>
+  <div class="past" id="past"></div>
 
-<!-- 3. Sebepler -->
-<section class="screen" id="s3">
-  <div class="card">
-    <h2>Seni neden bu kadar çok seviyorum? 🥰</h2>
-    <ul class="reasons" id="reasonList"></ul>
-  </div>
-  <button class="btn" id="toAsk" style="display:none">Son bir şey… 🥺</button>
-</section>
-
-<!-- 4. Soru -->
-<section class="screen" id="s4">
-  <div class="big pulse">🥺</div>
-  <h1 id="askTitle">Beni affeder misin?</h1>
-  <p class="sub" id="askSub"></p>
-  <div class="row" id="btnRow">
-    <button class="btn" id="yesBtn">Evet, affettim 💖</button>
-    <button class="btn alt" id="noBtn">Hayır 😤</button>
-  </div>
-</section>
-
-<!-- 5. Final -->
-<section class="screen" id="s5">
-  <div class="big">💞</div>
-  <h1>Teşekkür ederim aşkım!</h1>
-  <p class="sub" id="finalText"></p>
-  <button class="btn" id="againBtn">Başa dön 🔁</button>
-</section>
+  <footer id="footer"></footer>
+</main>
+<div class="toast" id="toast">Kopyalandı 💗</div>
 
 <script>
 /* =====================================================
    ✏️ BURAYI KENDİNE GÖRE DEĞİŞTİR
    ===================================================== */
 const CONFIG = {
-  herName: "Sevgilim",              // Ona hitap şeklin: "Aşkım", "Canım", adı...
-  yourName: "Eren",                  // Senin adın
-  subtitle: "Bu küçük site, sana olan sevgimin minicik bir yansıması…",
-  photoUrl: "",                      // İstersen ortak fotoğraf linki (boş bırakırsan görünmez)
-  musicUrl: "",                      // İstersen .mp3 linki (boş bırakırsan müzik butonu görünmez)
-  letter:
-`Önce şunu söylemek istiyorum: dün gece uyumadan önce sana haber vermeyi unuttum ve bunun için çok özür dilerim.
-
-Bilerek yapmadım, uyuya kalmışım. Ama sen beklerken ya da merak ederken kendini kötü hissetmiş olabileceğini düşünmek beni çok üzüyor. Senin için önemli olan küçük şeylerin bende de önemli olması gerekirdi.
-
-Bundan sonra uyumadan önce mutlaka bir mesaj atacağım. Çok yorgun olsam bile en azından "iyi geceler" diyeceğim, söz.
-
-Beni anlayışla dinlediğin için teşekkür ederim.
-
-Seni çok seviyorum. 💗`,
-  reasons: [
-    "Gülüşün, en kötü günümü bile aydınlatıyor ☀️",
-    "Bana kendimi özel hissettirmen 💫",
-    "Yanındayken zamanın nasıl geçtiğini anlamıyorum ⏳",
-    "Hatalarıma rağmen beni anlamaya çalışman 🤍",
-    "Sen benim en güzel alışkanlığımsın 💖"
-  ],
-  askSub: "Bir daha seni asla bu kadar üzmeyeceğim, söz veriyorum.",
-  finalText: "Seninle her şey daha güzel. Bir daha asla bu kadar uzak kalmayalım. Seni çok seviyorum! 💘"
+  herName: "Sevgilim",            // "Aşkım", "Canım" ya da adı
+  yourName: "Eren",               // Senin adın
+  startDate: "2025-01-01",        // Sevgili olduğunuz tarih (YYYY-AA-GG) — gün sayacı için
+  showCounter: true,              // Gün sayacını gizlemek istersen false yap
+  footer: "Her gün yeni bir cümle, hep aynı sevgi. 💗"
 };
+
+/* Sözler: istediğin kadar ekleyebilir, silebilir ya da değiştirebilirsin.
+   Her gün sırayla bir sonrakine geçer, liste bitince başa döner. */
+const QUOTES = [
+  "Günaydın aşkım. Bugün de aklımdaki ilk kişi sensin.",
+  "Seninle geçen sıradan bir gün bile bana en özel günler kadar güzel geliyor.",
+  "Sen yanımdayken dünya biraz daha yumuşak, biraz daha güzel oluyor.",
+  "Bugün sana sarılabilsem, tüm yorgunluğunu alırdım.",
+  "Seni sevmek, hayatımda yaptığım en doğru şey.",
+  "Gülüşünü düşününce yüzümde istemsiz bir tebessüm oluşuyor.",
+  "Kalbim her gün aynı yere dönüyor: sana.",
+  "Sen benim en sevdiğim huzursun.",
+  "Zor bir gün geçiriyorsan unutma, arkanda her zaman biri var. Ben.",
+  "Seni her gün yeniden seçerdim, bir an bile düşünmeden.",
+  "Sana bir şey söylemek istedim: iyi ki varsın.",
+  "En güzel şarkı bile sesinin yanında sönük kalır.",
+  "Bazen sadece adını anmak bile içimi ısıtıyor.",
+  "Yan yana olmasak da kalbimiz hep aynı yerde buluşuyor.",
+  "Bugün senin için bir dilek diledim: hep mutlu ol.",
+  "Seninle büyümek, seninle gülmek, seninle yaşlanmak istiyorum.",
+  "Hatalarım olsa da sevgim hiç eksik olmadı.",
+  "Sen benim en güzel alışkanlığımsın, vazgeçemem.",
+  "Her sabah uyandığımda şükrettiğim şeylerin başında sen varsın.",
+  "Bir kalbim var ve o kalp senin adını taşıyor.",
+  "Yorulduğunda omzum, üzüldüğünde kulağım, güldüğünde yanındayım.",
+  "Seni düşünerek geçen her dakika bana değer katıyor.",
+  "Biliyor musun? Seninle her şey daha anlamlı.",
+  "Sana verdiğim sözleri tutmak benim için bir onur.",
+  "Gözlerine bakınca eve dönmüş gibi hissediyorum.",
+  "Bugün de sana ihtiyacım olduğunu hatırlatmak istedim.",
+  "Küçük şeylerde saklı büyük mutluluk: senin bir mesajın.",
+  "Seni sevmek, nefes almak kadar doğal.",
+  "Ne kadar uzakta olsak da sevgim hep yanında.",
+  "Hayatıma girdiğin için teşekkür ederim, her şeyi güzelleştirdin.",
+  "Sana kızgın olduğum anlar bile seni sevmeyi bırakmıyorum.",
+  "Sen güldüğünde benim dünyam aydınlanıyor.",
+  "Bir gün tüm hayallerimizi gerçekleştireceğiz, buna inanıyorum.",
+  "Seninle konuşmak, günün en güzel molası.",
+  "Bugün kendine iyi bak, çünkü sen benim için çok değerlisin.",
+  "Aşk büyük sözlerde değil, her gün birbirini seçmekte gizli. Ben seni seçiyorum.",
+  "İyi ki seninle aynı zamanda, aynı yerde var olmuşum.",
+  "Seni her gün bir önceki günden biraz daha fazla seviyorum.",
+  "Sana sarılmak, dünyanın en güvenli yeri.",
+  "Kalbimin sahibi, bugün de günün güzel geçsin.",
+  "Sen benim hem en iyi arkadaşım hem en güzel sevdam.",
+  "Ne zaman kendimi kaybetsem, bana beni hatırlatan sensin.",
+  "Bugün içinden gelen her şeyi yapabilirsin, çünkü çok güçlüsün.",
+  "Seninle kurduğum geleceği düşünmek içimi heyecanla dolduruyor.",
+  "Sesini duyduğum an günüm düzeliyor.",
+  "Sana olan sevgim her geçen gün büyüyor, hiç küçülmüyor.",
+  "Bazı insanlar hayatımıza ışık olur. Sen benim ışığımsın.",
+  "Bir gün sana, seni ne kadar sevdiğimi anlatmaya kelimeler yetmeyecek.",
+  "Bugün gülümse, çünkü biri seni düşünüp gülümsüyor: ben.",
+  "Hep yanında olacağım, iyi günde de zor günde de.",
+  "Seninle olmak, hayatın bana verdiği en güzel armağan.",
+  "Seni seviyorum. Bunu her gün söylemekten asla yorulmam.",
+  "Gece yıldızlara baktığımda hepsinde senin gözlerini görüyorum.",
+  "Sen benim en güzel şansım, en güzel tesadüfümsün.",
+  "Bugün de kalbim senin için çarpıyor.",
+  "Seninle her an yeni bir macera, her gün yeni bir sevgi.",
+  "Biri sana hiç iyi geldiğimi söylemediyse söyleyeyim: sen bana çok iyi geliyorsun.",
+  "Uzakta da olsam yakında da olsam, sen hep kalbimdesin.",
+  "Dünyada sana benzeyen başka biri yok, bu yüzden bu kadar özelsin.",
+  "Bugün sana bir söz: seni hiç yalnız bırakmayacağım.",
+  "Seninle geçen her saniye hayatımın en güzel bölümü.",
+  "Aşkım, bugün de seni çok seviyorum. Hem de çok."
+];
+const EMOJIS = ["💖","💗","💕","💘","💞","🌹","🥰","💌","✨","🌸","🤍","🧸"];
 /* ===================================================== */
 
 const $ = id => document.getElementById(id);
-const screens = ["s1","s2","s3","s4","s5"];
-function show(id){
-  screens.forEach(s => $(s).classList.toggle("active", s===id));
+const DAY = 86400000;
+
+function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+const today = startOfDay(new Date());
+const start = (()=>{ const [y,m,d] = CONFIG.startDate.split("-").map(Number); return new Date(y, m-1, d); })();
+
+function dayIndex(date){
+  // Her gün için sabit bir sıra: aynı gün herkes aynı sözü görür
+  const n = Math.round((startOfDay(date) - start) / DAY);
+  return ((n % QUOTES.length) + QUOTES.length) % QUOTES.length;
+}
+function fmt(date){
+  return date.toLocaleDateString("tr-TR", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+}
+function fmtShort(date){
+  return date.toLocaleDateString("tr-TR", {weekday:"short", day:"numeric", month:"long"});
+}
+function greeting(){
+  const h = new Date().getHours();
+  if(h < 6) return "İyi geceler";
+  if(h < 12) return "Günaydın";
+  if(h < 18) return "Tünaydın";
+  return "İyi akşamlar";
 }
 
-/* Başlangıç içerikleri */
-$("title").textContent = `Canım ${CONFIG.herName} 💗`;
-$("subtitle").textContent = CONFIG.subtitle;
-$("askSub").textContent = CONFIG.askSub;
-$("finalText").textContent = CONFIG.finalText;
-if(CONFIG.photoUrl){ $("photo").src = CONFIG.photoUrl; $("photo").style.display="block"; }
-if(CONFIG.musicUrl){
-  $("bgm").src = CONFIG.musicUrl;
-  $("musicBtn").style.display="block";
-  $("musicBtn").onclick = () => { const a=$("bgm"); a.paused ? a.play() : a.pause(); };
+/* Başlık ve selam */
+$("title").textContent = `Her Gün Sana 💌`;
+$("hello").textContent = `${greeting()} ${CONFIG.herName} 💗`;
+$("footer").textContent = CONFIG.footer + (CONFIG.yourName ? `  — ${CONFIG.yourName}` : "");
+
+/* Gün sayacı */
+if(CONFIG.showCounter){
+  const days = Math.max(0, Math.round((today - start) / DAY));
+  $("counter").textContent = `Birlikte geçen ${days} gün 💞`;
+} else $("counter").style.display = "none";
+
+/* Bugünün sözü */
+let currentText = "";
+function setQuote(text, dateLabel, emoji){
+  currentText = text;
+  $("quote").textContent = text;
+  $("dateText").textContent = dateLabel;
+  $("emoji").textContent = emoji;
+  const c = $("card"); c.style.animation = "none"; void c.offsetWidth; c.style.animation = "";
 }
+const ti = dayIndex(today);
+setQuote(QUOTES[ti], "Bugünün sözü · " + fmt(today), EMOJIS[ti % EMOJIS.length]);
+
+/* Rastgele */
+$("randomBtn").onclick = () => {
+  let i; do { i = Math.floor(Math.random()*QUOTES.length); } while(i === ti && QUOTES.length > 1);
+  setQuote(QUOTES[i], "Sürpriz söz 🎲", EMOJIS[Math.floor(Math.random()*EMOJIS.length)]);
+};
+
+/* Kopyala */
+$("copyBtn").onclick = async () => {
+  const text = `${currentText} 💗`;
+  try { await navigator.clipboard.writeText(text); }
+  catch(e){
+    const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t);
+    t.select(); document.execCommand("copy"); t.remove();
+  }
+  const el = $("toast"); el.classList.add("show"); setTimeout(()=>el.classList.remove("show"), 1800);
+};
+
+/* Son 6 günün sözleri (başlangıç tarihinden önceye inme) */
+const past = $("past");
+for(let k=1;k<=6;k++){
+  const d = new Date(today.getTime() - k*DAY);
+  if(d < start) break;
+  const div = document.createElement("div");
+  const small = document.createElement("small"); small.textContent = fmtShort(d);
+  div.append(small, document.createTextNode(QUOTES[dayIndex(d)]));
+  past.appendChild(div);
+}
+if(!past.children.length){ past.parentElement; $("past").previousElementSibling.style.display="none"; }
 
 /* Süzülen kalpler */
 const HEARTS = ["💗","💖","💕","❤️","💘","🩷"];
@@ -172,120 +243,16 @@ function spawnHeart(){
   h.className = "heart";
   h.textContent = HEARTS[Math.floor(Math.random()*HEARTS.length)];
   h.style.left = Math.random()*100 + "vw";
-  h.style.fontSize = (16 + Math.random()*30) + "px";
+  h.style.fontSize = (16 + Math.random()*28) + "px";
   h.style.setProperty("--dx", (Math.random()*160-80) + "px");
   h.style.setProperty("--rot", (Math.random()*80-40) + "deg");
-  const d = 6 + Math.random()*6;
+  const d = 7 + Math.random()*6;
   h.style.animationDuration = d + "s";
   $("hearts").appendChild(h);
   setTimeout(()=>h.remove(), d*1000);
 }
-setInterval(spawnHeart, 450);
-for(let i=0;i<8;i++) setTimeout(spawnHeart, i*150);
-
-/* Akış */
-$("startBtn").onclick = () => {
-  if(CONFIG.musicUrl) $("bgm").play().catch(()=>{});
-  show("s2");
-  typeLetter();
-};
-
-function typeLetter(){
-  const el = $("letter");
-  const text = CONFIG.letter;
-  el.innerHTML = "";
-  let i = 0;
-  const cur = document.createElement("span"); cur.className="cursor";
-  const node = document.createTextNode("");
-  el.append(node, cur);
-  $("toReasons").style.display="none";
-  const t = setInterval(()=>{
-    node.nodeValue = text.slice(0, ++i);
-    el.parentElement.scrollTop = el.parentElement.scrollHeight;
-    if(i >= text.length){
-      clearInterval(t); cur.remove();
-      $("toReasons").style.display="inline-block";
-    }
-  }, 38);
-}
-
-$("toReasons").onclick = () => {
-  show("s3");
-  const ul = $("reasonList"); ul.innerHTML = "";
-  CONFIG.reasons.forEach((r,i)=>{
-    const li = document.createElement("li");
-    li.textContent = r;
-    li.style.animationDelay = (i*0.7) + "s";
-    ul.appendChild(li);
-  });
-  $("toAsk").style.display="none";
-  setTimeout(()=> $("toAsk").style.display="inline-block", CONFIG.reasons.length*700 + 600);
-};
-
-$("toAsk").onclick = () => show("s4");
-
-/* Kaçan "Hayır" butonu */
-const noTexts = ["Hayır 😤","Emin misin? 🥺","Bir daha düşün 💔","Lütfen… 🥹","Kalbim kırılıyor 😭","Yapma ama 💗"];
-let noCount = 0;
-function dodge(){
-  const b = $("noBtn");
-  noCount++;
-  b.textContent = noTexts[Math.min(noCount, noTexts.length-1)];
-  b.style.position = "fixed";
-  const w = window.innerWidth - 160, h = window.innerHeight - 70;
-  b.style.left = Math.max(10, Math.random()*w) + "px";
-  b.style.top = Math.max(10, Math.random()*h) + "px";
-  b.style.zIndex = 20;
-  const y = $("yesBtn");
-  y.style.transform = `scale(${Math.min(1 + noCount*0.12, 1.8)})`;
-}
-$("noBtn").addEventListener("mouseenter", dodge);
-$("noBtn").addEventListener("touchstart", e=>{e.preventDefault(); dodge();}, {passive:false});
-$("noBtn").addEventListener("click", dodge);
-
-$("yesBtn").onclick = () => {
-  show("s5");
-  burst();
-};
-
-$("againBtn").onclick = () => {
-  noCount = 0;
-  const b = $("noBtn"); b.style.cssText=""; b.textContent = noTexts[0];
-  $("yesBtn").style.transform="";
-  show("s1");
-};
-
-/* Konfeti */
-const cv = $("confetti"), ctx = cv.getContext("2d");
-function resize(){ cv.width = innerWidth; cv.height = innerHeight; }
-resize(); addEventListener("resize", resize);
-let parts = [], raf;
-function burst(){
-  const colors = ["#ff5c8a","#ffd1dc","#ffffff","#ff9ab5","#ffb3c6","#ff3366"];
-  for(let i=0;i<220;i++){
-    parts.push({
-      x: innerWidth/2, y: innerHeight/2,
-      vx: (Math.random()-0.5)*16, vy: (Math.random()-0.9)*16,
-      s: 5+Math.random()*7, c: colors[i%colors.length],
-      r: Math.random()*6, vr:(Math.random()-0.5)*0.4, life: 160+Math.random()*80,
-      heart: Math.random()<0.3
-    });
-  }
-  cancelAnimationFrame(raf); loop();
-}
-function loop(){
-  ctx.clearRect(0,0,cv.width,cv.height);
-  parts.forEach(p=>{
-    p.x+=p.vx; p.y+=p.vy; p.vy+=0.22; p.r+=p.vr; p.life--;
-    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=p.c;
-    if(p.heart){ ctx.font=p.s*2.2+"px serif"; ctx.fillText("❤",-p.s,p.s); }
-    else ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6);
-    ctx.restore();
-  });
-  parts = parts.filter(p=>p.life>0 && p.y<cv.height+40);
-  if(parts.length) raf = requestAnimationFrame(loop);
-  else ctx.clearRect(0,0,cv.width,cv.height);
-}
+setInterval(spawnHeart, 600);
+for(let i=0;i<6;i++) setTimeout(spawnHeart, i*180);
 </script>
 </body>
 </html>
